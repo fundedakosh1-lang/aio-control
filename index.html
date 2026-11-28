@@ -1,18 +1,16 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><title>AIO Control</title>
-<style>body{font-family:system-ui;max-width:720px;margin:40px auto;padding:20px;background:#0f172a;color:#e2e8f0}
-input,button{padding:10px;font-size:16px}input{width:70%}button{background:#3b82f6;color:#fff;border:0;border-radius:6px;cursor:pointer}
-pre{background:#1e293b;padding:15px;border-radius:8px;white-space:pre-wrap}</style></head><body>
-<h1>🤖 AIO Control</h1><p>Vazifa yuboring — natija Telegram'ga keladi.</p>
-<input id="task" placeholder="Vazifani yozing..."><button onclick="send()">Yuborish</button>
-<pre id="out">Tayyor.</pre>
+<style>body{font-family:system-ui;max-width:760px;margin:40px auto;padding:20px;background:#0f172a;color:#e2e8f0}
+button{padding:10px;font-size:16px;background:#3b82f6;color:#fff;border:0;border-radius:6px;cursor:pointer}
+a{color:#60a5fa} .box{background:#1e293b;padding:15px;border-radius:8px;margin-top:20px}</style></head><body>
+<h1>🤖 AIO Control</h1>
+<div class="box">
+<p><b>1.</b> Tugmani bosing (GitHub'ga kiritgan bo'lsangiz — yangi vazifa ochiladi):</p>
+<a id="newtask" href="#"><button>➕ Yangi vazifa yaratish</button></a>
+<p><b>2.</b> Vazifani yozing va <code>Submit new issue</code> bosing.</p>
+<p><b>3.</b> Agent 5 daqiqa ichida bajarib, natijani Telegram'ga yuboradi.</p>
+</div>
+<div class="box"><b>Holat:</b> GitHub Issues orqali. Token kerak emas.<br><b>Telegram:</b> @gulomm_bot.</div>
 <script>
-async function send(){
- const t=document.getElementById('task').value; if(!t)return;
- document.getElementById('out').textContent='Yuborildi: '+t;
- await fetch('https://api.github.com/repos/fundedakosh1-lang/aio-control/issues',{
-  method:'POST',
-  headers:{'Accept':'application/vnd.github+json'},
-  body:JSON.stringify({title:'AIO: '+t.slice(0,80),body:t,labels:['aio-task']})
- }).catch(e=>document.getElementById('out').textContent='Xato: '+e);
-}
+const repo='fundedakosh1-lang/aio-control';
+document.getElementById('newtask').href='https://github.com/'+repo+'/issues/new?labels=aio-task&title='+encodeURIComponent('AIO vazifa')+'&body='+encodeURIComponent('Vazifani shu yerga yozing...');
 </script></body></html>
